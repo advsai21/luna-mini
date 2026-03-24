@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Songs for Moon 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Quicksand:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #e8e0f5;
+    --soft: #c4b8e8;
+    --glow: #a78bda;
+    --deep: #0a0612;
+    --mid: #110d1e;
+    --accent: #f0d9ff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--ink);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: white;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
+    mix-blend-mode: screen;
+  }
+  .cursor-trail {
+    width: 30px; height: 30px;
+    border: 1px solid rgba(167,139,218,0.4);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+    mix-blend-mode: screen;
+  }
+
+  /* Stars canvas */
+  #stars-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Nebula blobs */
+  .nebula {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  .nebula-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(100,60,180,0.25), transparent 70%);
+    top: -100px; left: -100px;
+    animation-delay: 0s;
+  }
+  .nebula-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(180,100,200,0.2), transparent 70%);
+    bottom: -80px; right: -80px;
+    animation-delay: -7s;
+  }
+  .nebula-3 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(60,40,140,0.3), transparent 70%);
+    top: 40%; left: 50%;
+    animation-delay: -13s;
+  }
+
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(30px, 20px) scale(1.05); }
+  }
+
+  /* Shooting stars */
+  .shooting-star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    animation: shoot linear forwards;
+    opacity: 0;
+  }
+  @keyframes shoot {
+    0% { opacity: 1; transform: translate(0,0) scale(1); }
+    70% { opacity: 0.8; }
+    100% { opacity: 0; transform: translate(300px, 150px) scale(0); }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .moon-orb {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff8f0, #e8d5f5 40%, #c4a8e8 70%, #6b4fa0);
+    box-shadow:
+      0 0 40px rgba(200,170,255,0.5),
+      0 0 80px rgba(150,100,220,0.3),
+      0 0 140px rgba(100,60,180,0.2),
+      inset -15px -10px 30px rgba(80,40,120,0.5);
+    margin-bottom: 2.5rem;
+    animation: moonpulse 4s ease-in-out infinite, moonFloat 6s ease-in-out infinite;
+    position: relative;
+  }
+  .moon-orb::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,170,255,0.3);
+    animation: ringpulse 4s ease-in-out infinite;
+  }
+  @keyframes moonpulse {
+    0%, 100% { box-shadow: 0 0 40px rgba(200,170,255,0.5), 0 0 80px rgba(150,100,220,0.3), 0 0 140px rgba(100,60,180,0.2), inset -15px -10px 30px rgba(80,40,120,0.5); }
+    50% { box-shadow: 0 0 60px rgba(220,190,255,0.7), 0 0 100px rgba(170,120,240,0.4), 0 0 180px rgba(120,80,200,0.3), inset -15px -10px 30px rgba(80,40,120,0.5); }
+  }
+  @keyframes moonFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes ringpulse {
+    0%, 100% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.08); opacity: 0.6; }
+  }
+
+  .for-text {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 0.6rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(3.5rem, 12vw, 7rem);
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: white;
+  }
+  .hero-sub {
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    color: var(--soft);
+    margin-top: 1.2rem;
+    letter-spacing: 0.15em;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s forwards;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s forwards;
+    color: var(--soft);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--glow), transparent);
+    animation: scrollpulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollpulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MESSAGE SECTION */
+  .message-section {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--glow);
+    margin-bottom: 2.5rem;
+    opacity: 0.7;
+  }
+
+  .message-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(167,139,218,0.06));
+    border: 1px solid rgba(167,139,218,0.15);
+    border-radius: 2px;
+    padding: 3rem 2.5rem;
+    position: relative;
+    backdrop-filter: blur(10px);
+  }
+  .message-card::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    color: rgba(167,139,218,0.1);
+    position: absolute;
+    top: -1rem;
+    left: 1.5rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .message-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.15rem, 3vw, 1.45rem);
+    line-height: 1.9;
+    color: var(--accent);
+    font-weight: 300;
+  }
+  .message-text .highlight {
+    color: white;
+    font-style: normal;
+  }
+  .message-sig {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--soft);
+    opacity: 0.6;
+  }
+
+  /* DIVIDER */
+  .divider {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(167,139,218,0.3), transparent);
+  }
+  .divider-star {
+    color: var(--glow);
+    font-size: 0.8rem;
+    opacity: 0.6;
+  }
+
+  /* PLAYLIST SECTION */
+  .playlist-section {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+    text-align: center;
+  }
+  .playlist-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--glow);
+    margin-bottom: 0.8rem;
+    opacity: 0.7;
+  }
+  .playlist-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 300;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .playlist-sub {
+    font-size: 0.8rem;
+    color: var(--soft);
+    letter-spacing: 0.1em;
+    opacity: 0.6;
+    margin-bottom: 2.5rem;
+  }
+
+  .spotify-embed-wrapper {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(167,139,218,0.15),
+      0 20px 60px rgba(0,0,0,0.5),
+      0 0 80px rgba(100,60,180,0.15);
+    position: relative;
+  }
+  .spotify-embed-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, rgba(167,139,218,0.2), transparent 50%, rgba(100,60,180,0.1));
+    pointer-events: none;
+    z-index: 1;
+  }
+  .spotify-embed-wrapper iframe {
+    display: block;
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  /* FOOTER */
+  .footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 3rem 2rem 4rem;
+  }
+  .footer-moon {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: var(--soft);
+    opacity: 0.5;
+  }
+  .footer-heart {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.15);
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 3;
+    font-size: 0.8rem;
+    opacity: 0;
+    animation: heartFloat 3s ease-out forwards;
+  }
+  @keyframes heartFloat {
+    0% { opacity: 0.8; transform: translateY(0) scale(1) rotate(-10deg); }
+    100% { opacity: 0; transform: translateY(-120px) scale(0.5) rotate(10deg); }
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<canvas id="stars-canvas"></canvas>
+<div class="nebula nebula-1"></div>
+<div class="nebula nebula-2"></div>
+<div class="nebula nebula-3"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="moon-orb"></div>
+  <p class="for-text">a universe made just for</p>
+  <h1 class="hero-title"><em>Moon</em></h1>
+  <p class="hero-sub">100 songs · endless love · always yours</p>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>keep scrolling</span>
+  </div>
+</section>
+
+<!-- MESSAGE -->
+<section class="message-section reveal">
+  <p class="section-label">from my heart</p>
+  <div class="message-card">
+    <p class="message-text">
+      I made this playlist for you… not just as songs, but as
+      <span class="highlight">little pieces of my heart.</span>
+      Each one reminded me of you in some way —
+      your smile, your voice, the way you make everything feel
+      <span class="highlight">lighter just by being there.</span>
+      <br><br>
+      It's kinda like us… soft, chaotic, beautiful,
+      and full of feelings I don't always know how to say out loud.
+      <br><br>
+      So whenever you miss me, or just wanna feel close to me,
+      just press play…
+      <span class="highlight">I'll be there in every song,</span>
+      loving you in a hundred different ways.
+    </p>
+    <p class="message-sig">— always, yours 🤍</p>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider reveal">
+  <div class="divider-line"></div>
+  <span class="divider-star">✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- PLAYLIST -->
+<section class="playlist-section reveal">
+  <p class="playlist-label">the playlist</p>
+  <h2 class="playlist-title">100 songs that are you</h2>
+  <p class="playlist-sub">press play · close your eyes · feel me there</p>
+  <div class="spotify-embed-wrapper">
+    <iframe
+      src="https://open.spotify.com/embed/playlist/59iOxsNoE9CGyVdAnFAkXs?utm_source=generator&theme=0"
+      height="500"
+      frameBorder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer reveal">
+  <p class="footer-moon">"you are my favourite constellation"</p>
+  <p class="footer-heart">✦ · · · ✦</p>
+</footer>
+
+<script>
+  // Stars canvas
+  const canvas = document.getElementById('stars-canvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function initStars() {
+    stars = [];
+    const count = Math.floor((canvas.width * canvas.height) / 3000);
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.4 + 0.2,
+        alpha: Math.random(),
+        speed: Math.random() * 0.008 + 0.002,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+  initStars();
+
+  let frame = 0;
+  function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    frame++;
+    stars.forEach(s => {
+      s.alpha = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(frame * s.speed + s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${s.alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+  }
+  drawStars();
+
+  // Shooting stars
+  function shootingStar() {
+    const el = document.createElement('div');
+    el.className = 'shooting-star';
+    el.style.left = Math.random() * 80 + 'vw';
+    el.style.top = Math.random() * 40 + 'vh';
+    const dur = Math.random() * 1000 + 800;
+    el.style.animationDuration = dur + 'ms';
+    el.style.animationDelay = '0ms';
+    // tail
+    el.style.boxShadow = `-${Math.random()*80+40}px 0 ${Math.random()*3+1}px rgba(255,255,255,0.6)`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), dur + 100);
+  }
+  setInterval(shootingStar, 3500);
+
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('cursorTrail');
+  let mx = 0, my = 0, tx = 0, ty = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function updateTrail() {
+    tx += (mx - tx) * 0.12;
+    ty += (my - ty) * 0.12;
+    trail.style.left = tx + 'px';
+    trail.style.top = ty + 'px';
+    requestAnimationFrame(updateTrail);
+  }
+  updateTrail();
+
+  // Floating hearts on click
+  document.addEventListener('click', e => {
+    for (let i = 0; i < 4; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = ['🤍','✦','·','♡'][Math.floor(Math.random()*4)];
+      h.style.left = (e.clientX + (Math.random()-0.5)*40) + 'px';
+      h.style.top = e.clientY + 'px';
+      h.style.animationDelay = (i * 0.08) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 3200);
+    }
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
